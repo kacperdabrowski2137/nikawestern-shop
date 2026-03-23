@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NiKa Western | Manufaktura Premium</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Montserrat', sans-serif; background-color: #FAF9F6; color: #2C1B10; scroll-behavior: smooth; }
+        .western-font { font-family: 'Playfair Display', serif; }
+        .hero-bg { 
+            background: linear-gradient(rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.3)), 
+            url('https://images.unsplash.com/photo-1551524164-687a55ea1150?q=80&w=2000'); 
+            background-size: cover; background-position: center; background-attachment: fixed; 
+        }
+        .stitched-light { border: 2px dashed #A67C52; }
+        .product-card { transition: all 0.4s ease; background: #FFFFFF; border: 1px solid #E5E1DA; }
+        .product-card:hover { transform: translateY(-8px); border-color: #A67C52; box-shadow: 0 15px 30px rgba(166, 124, 82, 0.15); }
+        .btn-gold { background-color: #A67C52; color: white; transition: all 0.3s; }
+        .btn-gold:hover { background-color: #8B6543; transform: scale(1.05); }
+        .text-gold { color: #A67C52; }
+    </style>
+</head>
+<body>
+
+    <nav class="fixed w-full z-[100] bg-white/95 backdrop-blur-md border-b border-[#E5E1DA] p-4 flex justify-between items-center px-6 md:px-12 shadow-sm">
+        <div class="western-font text-3xl text-[#2C1B10] font-bold tracking-tighter italic">NiKa <span class="text-gold text-lg uppercase tracking-widest font-sans ml-2">Western</span></div>
+        <div class="hidden lg:flex space-x-10 uppercase text-[11px] tracking-[0.2em] font-bold text-[#2C1B10]">
+            <a href="#sklep" class="hover:text-gold transition font-bold">Kolekcja</a>
+            <a href="#onas" class="hover:text-gold transition font-bold">O nas</a>
+            <a href="#newsletter" class="hover:text-gold transition font-bold">Newsletter</a>
+        </div>
+        <div class="flex items-center space-x-6">
+            <div class="relative cursor-pointer group" onclick="toggleCart()">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-gold group-hover:scale-110 transition" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                </svg>
+                <span id="cart-count" class="absolute -top-2 -right-2 bg-gold text-white font-bold text-[10px] rounded-full h-5 w-5 flex items-center justify-center">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="h-[85vh] flex items-center justify-center text-center hero-bg px-6 shadow-inner">
+        <div class="max-w-4xl bg-white/60 p-12 backdrop-blur-md stitched-light shadow-2xl">
+            <span class="uppercase tracking-[0.6em] text-gold text-xs mb-6 block font-bold">Warsztat Rymarski Klasy Premium</span>
+            <h1 class="western-font text-6xl md:text-8xl text-[#2C1B10] mb-8 leading-tight">Sprzęt, który ma <span class="italic text-gold">duszę</span></h1>
+            <p class="text-lg md:text-2xl mb-12 font-medium text-[#2C1B10]/80 max-w-2xl mx-auto italic">Ręcznie szyte ogłowia i kantary, które przetrwają dziesięciolecia na arenie.</p>
+            <div class="flex flex-col md:flex-row gap-6 justify-center font-bold">
+                <a href="#sklep" class="btn-gold px-14 py-5 inline-block uppercase tracking-widest text-sm shadow-lg">Sklep Online</a>
+                <a href="#onas" class="stitched-light px-14 py-5 inline-block text-[#2C1B10] hover:bg-white transition uppercase tracking-widest text-sm bg-white/50">Nasza Historia</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="onas" class="py-32 px-6 md:px-20 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center mb-24">
+                <div class="relative">
+                    <img src="IMG_20260323_020940.jpg" class="stitched-light p-3 w-full h-[600px] object-cover rounded-sm shadow-xl" alt="NiKa Western Team">
+                    <div class="absolute -bottom-10 -right-10 bg-[#FAF9F6] border border-[#E5E1DA] p-10 hidden md:block">
+                        <p class="western-font text-4xl text-gold italic">Wizja & Strategia</p>
+                    </div>
+                </div>
+                <div>
+                    <h2 class="western-font text-5xl text-[#2C1B10] mb-8 leading-tight italic">Rzemiosło oparte na <span class="text-gold underline decoration-dotted underline-offset-8">współpracy</span></h2>
+                    <p class="text-[#2C1B10]/70 text-lg leading-relaxed mb-6 font-medium">
+                        NiKa Western to odpowiedź na brak profesjonalnego sprzętu jeździeckiego, który łączyłby trwałość amerykańskiego rymarstwa z europejską precyzją. Nasz projekt opiera się na unikalnym podziale kompetencji.
+                    </p>
+                    <p class="text-[#2C1B10]/70 text-md leading-relaxed mb-10 italic">
+                        Zamiast masowej produkcji, oferujemy rękodzieło. Zamiast syntetyków – skórę garbowaną roślinnie. Każdy element jest projektowany i testowany w naszej stajni, co gwarantuje ergonomię i komfort dla Twojego konia.
+                    </p>
+                    
+                    <div class="space-y-12">
+                        <div class="flex gap-6 items-start">
+                            <div class="h-1 w-20 bg-gold mt-4"></div>
+                            <div>
+                                <h4 class="font-bold text-[#2C1B10] uppercase tracking-widest mb-3">Kacper – Marketing & Finanse</h4>
+                                <p class="text-sm text-[#2C1B10]/60 leading-relaxed italic font-medium">
+                                    "W NiKa dbam o to, by pasja rzemieślnicza szła w parze z nowoczesną strategią. Łączę kompetencje z zakresu zarządzania finansami i marketingu cyfrowego, budując markę, która jest synonimem jakości w świecie Westernu."
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-6 items-start">
+                            <div class="h-1 w-20 bg-gold mt-4 opacity-50"></div>
+                            <div>
+                                <h4 class="font-bold text-[#2C1B10] uppercase tracking-widest mb-3 text-opacity-70">Nikola – Produkcja & Styl</h4>
+                                <p class="text-sm text-[#2C1B10]/60 leading-relaxed italic font-medium">
+                                    "Jako Technik Stylista, nadaję skórze kształt. Moim zadaniem jest dobór najlepszych płatów skóry i ręczne szycie metodą siodłową (saddle stitch), która jest niemożliwa do podrobienia przez maszyny."
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sklep" class="py-32 px-6 bg-[#FAF9F6]">
+        <div class="text-center mb-24">
+            <h2 class="western-font text-6xl text-[#2C1B10] mb-4 italic">Kolekcja Artisan</h2>
+            <p class="text-gold uppercase tracking-[0.4em] text-xs font-bold">100% Skóra garbowana roślinnie</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 max-w-7xl mx-auto">
+            
+            <div class="product-card p-6 flex flex-col group">
+                <div class="overflow-hidden mb-6 stitched-light aspect-square bg-white">
+                    <img src="1.jpg" class="w-full h-full object-contain group-hover:scale-110 transition duration-700">
+                </div>
+                <h3 class="western-font text-2xl mb-3 text-[#2C1B10]">Ogłowie Show One-Ear</h3>
+                <p class="text-[#2C1B10]/60 text-sm mb-8 flex-grow">Ręcznie tłoczone motywy, mosiężne okucia. Klasyka na areny Reining i Trail.</p>
+                <div class="flex justify-between items-center border-t border-[#E5E1DA] pt-6">
+                    <span class="text-2xl font-bold text-[#2C1B10]">750 PLN</span>
+                    <button onclick="addToCart('Ogłowie Show One-Ear', 750)" class="btn-gold px-6 py-3 font-bold uppercase text-[10px] tracking-widest shadow-lg">Dodaj do koszyka</button>
+                </div>
+            </div>
+
+            <div class="product-card p-6 flex flex-col group">
+                <div class="overflow-hidden mb-6 stitched-light aspect-square bg-white">
+                    <img src="2.jpg" class="w-full h-full object-contain group-hover:scale-110 transition duration-700">
+                </div>
+                <h3 class="western-font text-2xl mb-3 text-[#2C1B10]">Kantar Heavy Ranch</h3>
+                <p class="text-[#2C1B10]/60 text-sm mb-8 flex-grow">Gruba skóra juchtowa, wzmocnione nity. Stworzony do najcięższej pracy.</p>
+                <div class="flex justify-between items-center border-t border-[#E5E1DA] pt-6">
+                    <span class="text-2xl font-bold text-[#2C1B10]">550 PLN</span>
+                    <button onclick="addToCart('Kantar Heavy Ranch', 550)" class="btn-gold px-6 py-3 font-bold uppercase text-[10px] tracking-widest shadow-lg">Dodaj do koszyka</button>
+                </div>
+            </div>
+
+            <div class="product-card p-6 flex flex-col group">
+                <div class="overflow-hidden mb-6 stitched-light aspect-square bg-white">
+                    <img src="3.jpeg" class="w-full h-full object-contain group-hover:scale-110 transition duration-700">
+                </div>
+                <h3 class="western-font text-2xl mb-3 text-[#2C1B10]">Wodze Split Reins</h3>
+                <p class="text-[#2C1B10]/60 text-sm mb-8 flex-grow">Dociążane końcówki dla precyzyjnego sygnału. Olejowane dla miękkości.</p>
+                <div class="flex justify-between items-center border-t border-[#E5E1DA] pt-6">
+                    <span class="text-2xl font-bold text-[#2C1B10]">350 PLN</span>
+                    <button onclick="addToCart('Wodze Split Reins', 350)" class="btn-gold px-6 py-3 font-bold uppercase text-[10px] tracking-widest shadow-lg">Dodaj do koszyka</button>
+                </div>
+            </div>
+
+            <div class="product-card p-6 flex flex-col group">
+                <div class="overflow-hidden mb-6 stitched-light aspect-square bg-white">
+                    <img src="4.jpg" class="w-full h-full object-contain group-hover:scale-110 transition duration-700">
+                </div>
+                <h3 class="western-font text-2xl mb-3 text-[#2C1B10]">Napierśnik Pro-Trail</h3>
+                <p class="text-[#2C1B10]/60 text-sm mb-8 flex-grow">Anatomiczny kształt, bezpieczne mocowania. Stabilizacja siodła w terenie.</p>
+                <div class="flex justify-between items-center border-t border-[#E5E1DA] pt-6">
+                    <span class="text-2xl font-bold text-[#2C1B10]">850 PLN</span>
+                    <button onclick="addToCart('Napierśnik Pro-Trail', 850)" class="btn-gold px-6 py-3 font-bold uppercase text-[10px] tracking-widest shadow-lg">Dodaj do koszyka</button>
+                </div>
+            </div>
+
+            <div class="product-card p-6 flex flex-col group">
+                <div class="overflow-hidden mb-6 stitched-light aspect-square bg-white">
+                    <img src="5.jpg" class="w-full h-full object-contain group-hover:scale-110 transition duration-700">
+                </div>
+                <h3 class="western-font text-2xl mb-3 text-[#2C1B10]">Pasek Cowboy Classic</h3>
+                <p class="text-[#2C1B10]/60 text-sm mb-8 flex-grow">Skóra premium z mosiężną klamrą. Motyw Longhorn, kunsztowne tłoczenie.</p>
+                <div class="flex justify-between items-center border-t border-[#E5E1DA] pt-6">
+                    <span class="text-2xl font-bold text-[#2C1B10]">280 PLN</span>
+                    <button onclick="addToCart('Pasek Cowboy Classic', 280)" class="btn-gold px-6 py-3 font-bold uppercase text-[10px] tracking-widest shadow-lg">Dodaj do koszyka</button>
+                </div>
+            </div>
+
+            <div class="product-card p-6 flex flex-col group">
+                <div class="overflow-hidden mb-6 stitched-light aspect-square bg-white">
+                    <img src="6.jpg" class="w-full h-full object-contain group-hover:scale-110 transition duration-700">
+                </div>
+                <h3 class="western-font text-2xl mb-3 text-[#2C1B10]">Brelok Custom</h3>
+                <p class="text-[#2C1B10]/60 text-sm mb-8 flex-grow">Małe dzieło rymarskie w kształcie siodła. Wykonane ze ścinek produkcyjnych.</p>
+                <div class="flex justify-between items-center border-t border-[#E5E1DA] pt-6">
+                    <span class="text-2xl font-bold text-[#2C1B10]">45 PLN</span>
+                    <button onclick="addToCart('Brelok Custom', 45)" class="btn-gold px-6 py-3 font-bold uppercase text-[10px] tracking-widest shadow-lg">Dodaj do koszyka</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="newsletter" class="py-24 bg-white border-y border-[#E5E1DA] text-center px-6">
+        <div class="max-w-2xl mx-auto">
+            <h2 class="western-font text-4xl text-[#2C1B10] mb-6 italic italic">Dołącz do Rodziny NiKa</h2>
+            <p class="mb-10 text-[#2C1B10]/60 font-medium italic">Odbierz kod na 10% zniżki i dowiedz się pierwszy o nowych kolekcjach.</p>
+            <div class="flex flex-col md:flex-row gap-4 shadow-xl p-2 bg-[#FAF9F6]">
+                <input type="email" placeholder="Wpisz swój e-mail" class="bg-transparent p-4 flex-grow focus:outline-none text-[#2C1B10] font-bold">
+                <button onclick="alert('Dziękujemy! Twój kod to: NIKA2026')" class="btn-gold text-white font-bold px-12 py-4 uppercase text-xs tracking-widest shadow-lg">Zapisz się</button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-16 bg-[#FAF9F6] text-center border-t border-[#E5E1DA]">
+        <div class="western-font text-3xl text-[#2C1B10] mb-4 italic">NiKa Western</div>
+        <p class="text-[10px] uppercase tracking-[0.4em] text-gold font-bold">Warszawa &bull; Sklep Online &bull; Est. 2026</p>
+    </footer>
+
+    <div id="cart-modal" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-[200] hidden flex justify-end">
+        <div class="w-full md:w-[450px] bg-white h-full p-10 flex flex-col shadow-2xl">
+            <div class="flex justify-between items-center mb-10 border-b border-[#E5E1DA] pb-6">
+                <h2 class="western-font text-3xl text-[#2C1B10] italic italic">Twój Koszyk</h2>
+                <button onclick="toggleCart()" class="text-[#2C1B10] hover:text-gold transition font-bold tracking-widest text-xs">ZAMKNIJ X</button>
+            </div>
+            <div id="cart-items" class="flex-grow space-y-8 overflow-y-auto pr-2">
+                <p class="text-gray-400 italic font-medium">Koszyk jest pusty...</p>
+            </div>
+            <div class="mt-auto border-t-2 border-[#E5E1DA] pt-10">
+                <div class="flex justify-between text-2xl mb-8 font-bold">
+                    <span class="text-[#2C1B10]/50">Suma:</span>
+                    <span id="total-price" class="text-gold">0 PLN</span>
+                </div>
+                <button onclick="alert('Przekierowanie do bezpiecznej płatności...')" class="w-full btn-gold text-white font-bold py-5 uppercase text-xs tracking-[0.2em] shadow-xl">Realizuj zamówienie</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let cart = [];
+        const cartCount = document.getElementById('cart-count');
+        const cartItems = document.getElementById('cart-items');
+        const totalPrice = document.getElementById('total-price');
+
+        function addToCart(name, price) {
+            cart.push({name, price});
+            updateCart();
+            const toast = document.createElement('div');
+            toast.className = "fixed bottom-10 left-1/2 -translate-x-1/2 bg-gold text-white px-10 py-5 rounded-none font-bold shadow-2xl z-[300] uppercase text-xs tracking-widest border-2 border-white animate-bounce";
+            toast.innerText = `Dodano: ${name}`;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 2000);
+        }
+
+        function toggleCart() {
+            document.getElementById('cart-modal').classList.toggle('hidden');
+        }
+
+        function updateCart() {
+            cartCount.innerText = cart.length;
+            if(cart.length === 0) {
+                cartItems.innerHTML = '<p class="text-gray-400 italic font-medium text-center py-10">Koszyk jest pusty...</p>';
+                totalPrice.innerText = '0 PLN';
+                return;
+            }
+            
+            cartItems.innerHTML = cart.map((item, index) => `
+                <div class="flex justify-between items-center border-b border-[#E5E1DA] pb-4">
+                    <div>
+                        <p class="font-bold text-sm tracking-widest uppercase text-[#2C1B10]">${item.name}</p>
+                        <p class="text-gold text-xs font-bold mt-1">${item.price} PLN</p>
+                    </div>
+                    <button onclick="removeItem(${index})" class="text-red-800 hover:text-red-500 transition text-[10px] font-bold uppercase italic">Usuń</button>
+                </div>
+            `).join('');
+
+            const sum = cart.reduce((acc, item) => acc + item.price, 0);
+            totalPrice.innerText = sum + ' PLN';
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+    </script>
+</body>
+</html>
